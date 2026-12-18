@@ -1,7 +1,10 @@
 @model Ouroboros.Models.AuthIndexModel
 @{
-ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign in";
 }
-
-<h1>Login to Ouroboros @Model.ReturnToPretty</h1>
-<a href="https://github.com/login/oauth/authorize?client_id=@Config.C.gh_client_id&state=@Model.ReturnTo">Login with Github</a>
+<section class="sheet">
+    <img width="54" height="54" src="/ouroboros/mark.svg" alt="">
+    <h1>Sign in to Ouroboros</h1>
+    <p>Use your GitHub account @Model.ReturnToPretty.</p>
+    <a class="primary" href="https://github.com/login/oauth/authorize?client_id=@Uri.EscapeDataString(Config.C.gh_client_id)&amp;state=@Uri.EscapeDataString(Model.ReturnTo)">Sign in with GitHub</a>
+</section>

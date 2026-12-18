@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none">
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".75" fill="#87eae1" opacity=".32"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#10dec6" stop-opacity=".24"/><stop offset="1" stop-color="#14bea9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x2="1" y2=".3">
+      <stop stop-color="#70a7fa" stop-opacity="0"/><stop offset=".52" stop-color="#66eeea"/>
+      <stop offset="1" stop-color="#76a4ed" stop-opacity=".2"/>
+    </linearGradient>
+    <g id="point">
+      <circle r="13" fill="#1ee7c1" opacity=".15"/><circle r="7" stroke="#52d9c0" fill="#11656d"/>
+      <circle r="3" fill="#cbfff2"/>
+    </g>
+    <g id="sphere" stroke="#52d9c0" stroke-width=".8" opacity=".42">
+      <circle r="130"/><ellipse rx="120" ry="130"/><ellipse rx="89" ry="130"/>
+      <ellipse rx="48" ry="130"/><path d="M0-130V130M-130 0H130"/>
+      <path d="M-122-45Q0-8 122-45M-98-85Q0-55 98-85M-60-115Q0-97 60-115M-122 45Q0 82 122 45M-98 85Q0 115 98 85"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0H640V220H0z"/>
+  <ellipse cx="388" cy="110" rx="260" ry="185" fill="url(#glow)"/>
+  <use href="#sphere" transform="translate(390 121) rotate(-23)"/>
+  <g stroke="url(#light)">
+    <ellipse cx="390" cy="121" rx="269" ry="59" transform="rotate(-17 390 121)"/>
+    <ellipse cx="390" cy="121" rx="221" ry="81" transform="rotate(22 390 121)"/>
+    <path d="M46 162Q202 119 301 50T590-16M124 235Q379 119 476 123T670 86"/>
+  </g>
+  <use href="#point" x="301" y="50"/>
+  <use href="#point" x="476" y="123"/>
+  <use href="#point" x="222" y="219"/>
+  <use href="#point" x="578" y="21"/>
+  <g fill="#88ccff"><circle cx="342" cy="195" r="3"/><circle cx="196" cy="67" r="3"/><circle cx="583" cy="182" r="3"/></g>
+</svg>

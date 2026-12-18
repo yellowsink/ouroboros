@@ -10,6 +10,7 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/oopsie");
 
+app.UseStaticFiles(new StaticFileOptions { RequestPath = "/ouroboros" });
 app.UsePathBase("/ouroboros");
 
 app.UseRouting();

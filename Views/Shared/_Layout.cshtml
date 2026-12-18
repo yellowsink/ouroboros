@@ -1,76 +1,52 @@
-﻿<!DOCTYPE html>
+@{
+    var user = ViewData["Account"] as AuthedUser;
+    var login = user?.GithubPretty ?? user?.GithubName;
+}
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8" />
-	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
-	<title>@ViewData["Title"] - Ouroboros</title>
-	
-	<style>
-		html,
-		dialog {
-			background: #eee;
-			color: #333;
-			font-family: sans-serif;
-		}
-
-		button,
-		a,
-		input {
-			margin: 0 .15rem;
-			padding: .05rem .4rem;
-		}
-
-		button,
-		a {
-			background: transparent;
-			transition: background 150ms ease-in-out;
-			border: 1px solid currentColor;
-			color: inherit;
-			text-decoration: none;
-			display: inline-block;
-		}
-
-		button:hover,
-		a:hover {
-			background: #ddd;
-		}
-
-		dialog {
-			filter: drop-shadow(0px 0px 5px);
-		}
-
-		@@media (prefers-color-scheme: dark) {
-			html,
-			dialog {
-				background: #222;
-				color: #ddd;
-			}
-	
-			button:hover,
-			a:hover {
-				background: #444;
-			}
-	
-			input[type=text] {
-				background: #151515;
-				color: inherit;
-				border: 1px solid currentColor;
-			}
-		}
-
-		.formwrap > form { display: inline; }
-
-		table { border-collapse: collapse; }
-		td {
-			border: 1px solid grey;
-			padding: .25rem .75rem;
-		}
-
-	</style>
-
-	<noscript><style>.js-only { display: none }</style></noscript>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Ouroboros</title>
+    <link rel="icon" href="/ouroboros/mark.svg" asp-append-version="true">
+    <link rel="stylesheet" href="/ouroboros/panel.css" asp-append-version="true">
+    <noscript><style>.filters, .tools, .manage, .copy svg { display: none !important }</style></noscript>
+    <script defer src="/ouroboros/panel.js" asp-append-version="true"></script>
 </head>
 <body>
-	@RenderBody()
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <path id="logout" d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/>
+            <path id="plus" d="M5 12h14M12 5v14"/>
+            <path id="search" d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/>
+            <path id="copy" d="M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h10"/>
+            <path id="close" d="M6 6l12 12M6 18 18 6"/>
+            <path id="more" stroke-width="3.7" d="M5 12h.01M12 12h.01M19 12h.01"/>
+            <path id="router" d="M2 14h20v6H2zM6 17h1m3 0h1m4-3V9m-3-2q3-3 6 0M9 4q6-5 12 0"/>
+            <path id="globe" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/>
+            <path id="device" d="M3 4h18v13H3zM12 17v3m-4 0h8"/>
+            <path id="edit" d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/>
+            <path id="routes" d="M4 4h6v6H4zm10 10h6v6h-6zM7 10v7h7"/>
+            <path id="expire" d="M4 12a8 8 0 1 0 8-8M4 4v5h5M4 9l4-4M12 8v5l3 2"/>
+            <path id="trash" d="M3 6h18m-15 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/>
+        </defs>
+    </svg>
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="/ouroboros/dashboard"><img width="35" height="35" src="/ouroboros/mark.svg" alt="">Ouroboros</a>
+            <span class="product">Headscale</span>
+            @if (user != null)
+            {
+                <form action="/ouroboros/auth/logout" method="post" class="account">
+                    <input type="hidden" name="then" value="@(ViewData["ReturnTo"] ?? "/ouroboros/dashboard")">
+                    <span class="avatar" aria-hidden="true">@login?.FirstOrDefault().ToString().ToUpperInvariant()</span>
+                    <span class="username">@login</span>
+                    <button class="icon" title="Sign out" aria-label="Sign out"><svg><use href="#logout"/></svg></button>
+                </form>
+            }
+        </div>
+    </header>
+    <main class="wrap">@RenderBody()</main>
+    <div id="toast" role="status"></div>
 </body>
 </html>

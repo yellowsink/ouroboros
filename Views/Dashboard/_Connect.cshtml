@@ -1,0 +1,12 @@
+@model string
+<p>Use this login server in Tailscale.</p>
+<button class="copy block" data-copy="@Model"><code>@Model</code><svg><use href="#copy"/></svg></button>
+<details>
+    <summary>Android, iOS and macOS instructions</summary>
+    <p><strong>Android</strong> · Open the account menu, select Accounts, then Use an alternative server.</p>
+    <p><strong>iOS</strong> · Open Tailscale in Settings and set Alternative Coordination Server URL.</p>
+    <p><strong>macOS</strong> · Option-click Tailscale and choose Debug → Custom Login Server → Add Account.</p>
+</details>
+<p>On Windows or Linux, run this command.</p>
+<button class="copy block" data-copy="tailscale up --login-server=@Model"><code>tailscale up --login-server=@Model</code><svg><use href="#copy"/></svg></button>
+<p>Open the link from Tailscale, sign in with GitHub and confirm the device.</p>

@@ -1,21 +1,17 @@
 @model Ouroboros.Models.RegisterIndexModel
 @{
-ViewData["Title"] = "Register";
+    ViewData["Title"] = "Register device";
+    ViewData["Account"] = Model.User;
+    ViewData["ReturnTo"] = "/register/" + Model.TrimmedNK;
 }
-
-<h1>Add a node</h1>
-
-<p>Do you want to add the node with key <code>@Model.TrimmedNK</code>?</p>
-<p>You are logged in as @Model.User.GithubPretty (@Model.User.HeadscaleName).</p>
-
-<div class="formwrap" style="display: contents">
-	<form asp-controller="Auth" asp-action="Logout">
-		<input type="hidden" name="then" value="/register/mkey:@Model.TrimmedNK" />
-		<button type="submit">Click here to log out</button>
-	</form>
-
-	<form asp-action="Add">
-		<input type="hidden" name="mkey" value="@Model.TrimmedNK" />
-		<button type="submit">Add this node</button>
-	</form>
-</div>
+<section class="sheet">
+    <img width="54" height="54" src="/ouroboros/mark.svg" alt="">
+    <h1>Add this device?</h1>
+    <p>Only approve a request you started in Tailscale. This device will join Headscale as <strong>@Model.User.HeadscaleName</strong>.</p>
+    <code>@Model.TrimmedNK</code>
+    <form action="/ouroboros/register/add" method="post">
+        <input type="hidden" name="mKey" value="@Model.TrimmedNK">
+        <a href="/ouroboros/dashboard">Cancel</a>
+        <button class="primary">Add device</button>
+    </form>
+</section>

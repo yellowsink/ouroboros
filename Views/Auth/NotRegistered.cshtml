@@ -1,16 +1,10 @@
 @model Ouroboros.Models.AuthNotRegisteredModel
 @{
-ViewData["Title"] = "Not Allowed";
+    ViewData["Title"] = "Account not registered";
 }
-
-<h1>This user is not registered</h1>
-
-<p>
-	This service is available only to manually registered users, and the user "@Model.Login" is not registered.
-</p>
-<p>
-	If you believe you should have access from this Github account, please contact your sysadmin.
-</p>
-<p>
-	Your session has not been saved.
-</p>
+<section class="sheet">
+    <h1>Account not registered</h1>
+    <p>Ask your administrator to register the GitHub account <strong>@Model.Login</strong> for this server.</p>
+    <p>Your session has not been saved.</p>
+    <a class="primary" href="/ouroboros/auth">Back to sign in</a>
+</section>
